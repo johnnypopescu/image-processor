@@ -1,29 +1,31 @@
 # Image Processor
 
-Aplica filtre pe imagini `.ppm` in C++17. Fara librarii externe.
+*[Română](README.ro.md)*
 
-## Filtre
+Applies image processing filters to `.ppm` images in C++17 with no external dependencies.
 
-| Filtru | Operatie |
+## Filters
+
+| Filter | Operation |
 |---|---|
 | Grayscale | `0.299*R + 0.587*G + 0.114*B` |
-| Invert | `255 - valoare` per canal |
-| Sepia | matrice de transformare |
-| Sharpen | convolutie 3x3 |
-| Brightness | offset per pixel cu clamping |
+| Invert | `255 - value` per channel |
+| Sepia | Color transformation matrix |
+| Sharpen | 3x3 convolution kernel |
+| Brightness | Per-pixel offset with clamping |
 
-Filtrele pot fi inlantuite.
+Filters can be chained sequentially.
 
-## Design OOP
+## OOP Design
 
-- `ImageFilter` clasa abstracta cu `apply()`
-- 5 filtre derivate
-- `FilterPipeline` aplica polimorfic mai multe filtre
-- `Image` incapsuleaza buffer-ul de pixeli
+- `ImageFilter`: abstract base class declaring `apply()`
+- Five derived filter classes implementing each operation
+- `FilterPipeline`: applies multiple filters polymorphically
+- `Image`: encapsulates the RGB pixel buffer and PPM I/O
 
-## Build & run
+## Build & Run
 
-```
+```bash
 mkdir build
 cd build
 cmake ..
@@ -31,27 +33,27 @@ cmake --build .
 ./ImageProcessor
 ```
 
-Sau direct in CLion.
+Or open and run directly in CLion.
 
-Programul cere:
-1. Calea catre `.ppm` (sau Enter pt o imagine de test)
-2. Lista numerelor de filtre (ex: `1 4` pt Grayscale + Sharpen)
+The program prompts for:
+1. Path to a `.ppm` file (or Enter to use a built-in test image)
+2. List of filter numbers (e.g., `1 4` for Grayscale + Sharpen)
 
-Salveaza `output_filtered.ppm`.
+Saves the result to `output_filtered.ppm`.
 
-## Format PPM
+## PPM Format
 
-PPM e format text simplu, header + valori RGB. L-am ales pt ca poate fi citit cu STL fara librarii externe.
+PPM is a simple plain-text RGB format (header + pixel values), chosen so it can be parsed using only the C++ STL without external libraries.
 
-Pentru poze reale: convertesti `.jpg`/`.png` la PPM cu IrfanView sau GIMP.
+For standard images, convert `.jpg`/`.png` to PPM with IrfanView or GIMP.
 
-## Test files
+## Test Files
 
-- `test_input.ppm` - 16x16 cu 4 patrate colorate
-- `expected_invert.ppm` - cum trebuie sa arate dupa Invert
+- `test_input.ppm`: 16x16 image with 4 colored squares
+- `expected_invert.ppm`: expected reference output after Invert
 
-## Rezultate
+## Results
 
-![Filtre](screenshots/filters_comparison.png)
+![Filters](screenshots/filters_comparison.png)
 
-De la stanga: Original, Grayscale, Invert, Sepia, Sharpen.
+From left to right: Original, Grayscale, Invert, Sepia, Sharpen.
